@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Clima Venezuela</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/weather-icons/2.0.10/css/weather-icons.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  
+  <style>
+    @keyframes slideIn {
+      from { transform: translateX(-100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes slideOut {
+      from { transform: translateX(0); opacity: 1; }
+      to { transform: translateX(-100%); opacity: 0; }
+    }
+    .menu-enter { animation: slideIn 0.35s ease-out forwards; }
+    .menu-leave { animation: slideOut 0.35s ease-in forwards; }
+  </style>
+</head>
+<body class="bg-animated min-h-screen p-4">
+<div id="hora">00:00:00</div>
+
+  
+
+  <!-- Bloque del clima -->
+  <div id="clima" class="clima-info">
+    <p class="text-5xl font-bold" id="temp"></p>
+    <p class="mt-2 text-lg" id="humedad"></p>
+    <p class="text-lg" id="viento"></p>
+  </div>
+
+  
+
+
+
+
+  <div class="mensaje-presentacion  text-center mb-6">
+  <h1 class="text-4xl text-lindo"></h1>
+</div>
+
+
+  <!-- Botón hamburguesa fijo (no desaparece) -->
+ <button id="menuBtn"
+  class="fixed top-4 left-4 z-[60] p-3 bg-white rounded-md shadow-lg hover:scale-105 transition flex items-center gap-2">
+  <span id="menuIcon">☰</span>
+  <span class="text-sm font-semibold">Ciudades</span>
+</button>
+
+
+
+  <!-- Menú lateral -->
+  <aside id="sideMenu" class="fixed top-0 left-0 h-full w-72 bg-white shadow-xl -translate-x-full z-40 flex flex-col">
+    <div class="p-4 border-b flex items-center justify-between">
+      <h2 class="text-lg font-bold text-gray-900">Ciudades</h2>
+
+      <button id="closeMenu">
+        Ocultar
+      </button>
+
+
+    </div>
+
+    <!-- Buscador opcional -->
+    <div class="p-4 border-b">
+      <input id="cityFilter" type="text" placeholder="Buscar ciudad..."
+             class="w-full p-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-500">
+    </div>
+
+    <!-- Lista con scroll -->
+    <ul id="ciudadList" class="flex-1 p-4 space-y-2 overflow-y-auto">
+      <!-- ciudades dinámicas -->
+    </ul>
+
+    <!-- Acción fija al fondo -->
+    <div class="p-4 border-t bg-white/90">
+      <button id="consultar" disabled
+        class="w-full py-2 rounded-lg font-semibold text-white bg-gradient-to-r from-blue-500 to-indigo-600
+               shadow-lg transition disabled:opacity-50 disabled:cursor-not-allowed">
+        Consultar clima
+      </button>
+    </div>
+  </aside>
+
+  <!-- Panel principal -->
+  <main class=" p-6 w-full  text-center">
+        
+
+    <div id="error" class="text-red-600 mb-2"></div>
+    <div id="resultado"></div>
+
+
+    
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
