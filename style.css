@@ -265,7 +265,10 @@ html, body {
   display: block;
   cursor: pointer;
   transition: transform 0.2s ease, color 0.3s ease, text-shadow 0.3s ease;
+<<<<<<< HEAD
     caret-color: transparent !important;
+=======
+>>>>>>> 917b29ce229367d89c6a83740d7652cd8382e2ad
 }
 
 #ciudadList li:hover {
@@ -303,9 +306,13 @@ html, body {
   opacity: 1;
   transition: opacity 0.7s;
 }
+<<<<<<< HEAD
  body, body * {
   caret-color: transparent !important;
 }
 input, textarea {
   caret-color: auto !important;
 }
+=======
+  
+>>>>>>> 917b29ce229367d89c6a83740d7652cd8382e2ad
